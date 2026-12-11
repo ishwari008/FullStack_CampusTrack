@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import axios from "axios";
+import API from "../api/axios";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
@@ -13,12 +13,11 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    try {
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        { email, password }
-      );
-
+   try {
+  const response = await API.post(
+    "/api/auth/login",
+    { email, password }
+  );
       const { token, user } = response.data;
 
       localStorage.setItem("token", token);
