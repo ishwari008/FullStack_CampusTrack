@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import API from "../api/axios";
+import  API from "../api/axios";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
@@ -15,9 +15,9 @@ function Login() {
 
    try {
   const response = await API.post(
-    "/api/auth/login",
-    { email, password }
-  );
+  "/api/auth/login",
+  { email, password }
+);
       const { token, user } = response.data;
 
       localStorage.setItem("token", token);
